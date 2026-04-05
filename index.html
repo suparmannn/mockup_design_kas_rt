@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem RT Pro - Alpa Mode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc; 
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Font Standar Android */
+        input, select, button, p, span { font-size: 13px; }
+        .nav-active { color: #2563eb; transform: translateY(-2px); font-weight: 800; }
+        .nav-active span { font-size: 10px; }
+        .hidden-section { display: none !important; }
+        ::-webkit-scrollbar { width: 0px; }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen shadow-2xl relative bg-white pb-28">
+
+    <header class="p-6 bg-white border-b sticky top-0 z-40 flex justify-between items-center">
+        <div>
+            <h1 class="text-xl font-extrabold text-slate-800 tracking-tight" id="view-title">Dashboard</h1>
+            <p class="text-[10px] text-blue-600 font-bold uppercase tracking-widest">Sistem Manajemen RT</p>
+        </div>
+        <button onclick="switchTab('transaksi', 'Input Transaksi')" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg active:scale-95 transition-all">
+    <i class="fas fa-wallet text-lg"></i>
+</button>
+    </header>
+
+    <main class="p-5 space-y-6">
+
+        <section id="section-dashboard" class="space-y-6">
+            <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-7 rounded-[2.5rem] text-white shadow-xl shadow-blue-200 relative overflow-hidden">
+                <div class="relative z-10">
+                    <p class="text-blue-100 text-[11px] font-bold uppercase tracking-wider mb-2 opacity-80">Total Kas Saat Ini</p>
+                    <h2 class="text-3xl font-black mb-8 tracking-tighter" id="total-kas-display">Rp 0</h2>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white/15 backdrop-blur-md p-4 rounded-[1.5rem] border border-white/10">
+                            <p class="text-[9px] uppercase opacity-70 font-bold mb-1 tracking-widest text-white">Pemasukan</p>
+                            <p class="font-extrabold text-[12px]" id="summary-in">Rp 0</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-md p-4 rounded-[1.5rem] border border-white/10">
+                            <p class="text-[9px] uppercase opacity-70 font-bold mb-1 tracking-widest text-white">Pengeluaran</p>
+                            <p class="font-extrabold text-[12px]" id="summary-out">Rp 0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full"></div>
+            </div>
+
+            <div class="px-2">
+                <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest ml-1 mb-4">Menu utama</p>
+                <div class="grid grid-cols-2 gap-5">
+                    <button onclick="switchTab('warga', 'Data Warga')" class="bg-white p-6 rounded-[2.2rem] shadow-sm border border-slate-100 flex flex-col items-center justify-center gap-3 hover:bg-slate-50 active:scale-95 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-xl shadow-inner">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <span class="text-[13px] font-bold text-slate-700 tracking-tight">Tambah Kavling</span>
+                    </button>
+                    <button onclick="switchTab('laporan', 'Laporan')" class="bg-white p-6 rounded-[2.2rem] shadow-sm border border-slate-100 flex flex-col items-center justify-center gap-3 hover:bg-slate-50 active:scale-95 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl shadow-inner">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <span class="text-[13px] font-bold text-slate-700 tracking-tight">Cek Laporan</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+      <section id="section-transaksi" class="hidden-section space-y-4">
+    <div class="bg-white p-6 rounded-3xl shadow-sm border">
+        <h4 class="font-black text-slate-800 text-[11px] uppercase mb-4 text-blue-600 tracking-widest text-center border-b pb-2">Input Kas Bendahara</h4>
+        <div class="space-y-3">
+            <input type="date" id="t-date" class="w-full border p-3 rounded-2xl bg-slate-50 text-slate-500 font-bold">
+            
+            <select id="t-category" onchange="handleTransCategory()" class="w-full border p-3 rounded-2xl bg-slate-50 font-bold">
+                <option value="">Pilih Jenis Transaksi</option>
+                <option value="pemasukan_iuran">Setoran Iuran Bulanan (Kavling)</option>
+                <option value="pemasukan_donasi">Donasi Warga (Lomba 17-an/Agama)</option>
+                <option value="pengeluaran_tetap_kebersihan">Gaji Petugas Kebersihan (Rp 2jt)</option>
+                <option value="pengeluaran_tetap_keamanan">Gaji Petugas Keamanan (Rp 8jt)</option>
+                <option value="pengeluaran_sosial">Sumbangan Sosial (Nikah/Duka/Sakit)</option>
+            </select>
+
+            <div id="sub-iuran-wrapper" class="hidden space-y-3 bg-blue-50 p-4 rounded-2xl border border-blue-100">
+    <div class="space-y-1">
+        <label class="text-[9px] font-bold text-blue-400 uppercase ml-2">Pilih unit Kavling</label>
+        <select id="t-kavling-target" onchange="autoFillIuran()" class="w-full border p-3 rounded-2xl bg-white font-bold border-blue-200">
+            <option value="">-- Pilih Kavling --</option>
+        </select>
+    </div>
+    <div class="space-y-1">
+        <label class="text-[9px] font-bold text-blue-400 uppercase ml-2">Pilih Jenis Iuran</label>
+        <select id="t-iuran-type" onchange="autoFillIuran()" class="w-full border p-3 rounded-2xl bg-white font-bold border-blue-200">
+            <option value="all">Semua Kategori (Total)</option>
+            </select>
+    </div>
+</div>
+
+            <div id="sub-sosial-wrapper" class="hidden">
+                <select id="t-sub-sosial" onchange="autoFillSocial()" class="w-full border p-3 rounded-2xl bg-slate-100 font-bold border-orange-200">
+                    <option value="0">Pilih Keperluan</option>
+                    <option value="500000">Pernikahan (Rp 500k)</option>
+                    <option value="1000000">Duka Cita (Rp 1jt)</option>
+                    <option value="250000">Sakit (Rp 250k)</option>
+                </select>
+            </div>
+
+            <input type="text" id="t-name" placeholder="Keterangan Transaksi" class="w-full border p-3 rounded-2xl bg-slate-50">
+            
+            <div class="flex gap-2">
+                <input type="number" id="t-val" placeholder="Nominal Rp" class="flex-1 border p-3 rounded-2xl bg-slate-50 font-black text-blue-600">
+                <button onclick="addTransaction()" class="bg-blue-600 text-white px-8 rounded-2xl font-black active:scale-95 shadow-lg shadow-blue-100">SUBMIT</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="section-master" class="hidden-section space-y-4">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border">
+                <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3">Kategori Iuran</h4>
+                <div class="flex gap-2 mb-3">
+                    <input type="text" id="m-cat-name" placeholder="Contoh: Kebersihan" class="flex-1 border p-2 rounded-xl bg-slate-50">
+                    <button onclick="addMaster('cat')" class="bg-blue-600 text-white px-4 rounded-xl font-bold">Tambah</button>
+                </div>
+                <div id="m-cat-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-white p-5 rounded-3xl shadow-sm border">
+                <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3">Status Lahan</h4>
+                <div class="flex gap-2 mb-3">
+                    <input type="text" id="m-status-name" placeholder="Contoh: Dihuni" class="flex-1 border p-2 rounded-xl bg-slate-50">
+                    <button onclick="addMaster('status')" class="bg-indigo-600 text-white px-4 rounded-xl font-bold">Tambah</button>
+                </div>
+                <div id="m-status-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="bg-white p-5 rounded-3xl shadow-sm border">
+                <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3">Rate Iuran per Status (Iuran dihitung berdasarkan luas kavling per 100m²)</h4>
+                <div id="m-rate-grid" class="space-y-4"></div>
+            </div>
+
+            
+        </section>
+
+       <section id="section-warga" class="hidden-section space-y-4">
+    <div class="bg-white p-6 rounded-3xl shadow-sm border">
+        <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3 text-blue-600">Data Warga</h4>
+        <div class="space-y-3">
+            <input type="text" id="w-nama" placeholder="Nama Lengkap Warga" class="w-full border p-3 rounded-2xl bg-slate-50">
+            <div class="grid grid-cols-2 gap-2">
+                <input type="num" id="w-hp" placeholder="No. HP" class="border p-3 rounded-2xl bg-slate-50">
+                <select id="w-status-tinggal" class="border p-3 rounded-2xl bg-slate-50 font-bold">
+                    <option value="Pemilik">Pemilik</option>
+                    <option value="Pengontrak">Pengontrak</option>
+                </select>
+            </div>
+            <button onclick="addWarga()" class="w-full bg-slate-800 text-white py-3 rounded-2xl font-bold active:scale-95 transition-all">Simpan Data Warga</button>
+        </div>
+    </div>
+    
+    <div class="bg-white p-6 rounded-3xl shadow-sm border">
+        <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3 text-orange-600">Data Kavling</h4>
+        <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="k-blok" placeholder="Blok (A-E)" class="border p-3 rounded-2xl bg-slate-50 uppercase" maxlength="1">
+                <input type="number" id="k-nomor" placeholder="No. Kavling" class="border p-3 rounded-2xl bg-slate-50">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <select id="k-luas" class="border p-3 rounded-2xl bg-slate-50 font-bold text-blue-600">
+                    <option value="100">Luas 100m²</option>
+                    <option value="200">Luas 200m²</option>
+                </select>
+                <select id="k-status-lahan" class="border p-3 rounded-2xl bg-slate-50 u-status-dynamic"></select>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[9px] font-bold text-slate-400 uppercase ml-2">Pemilik Kavling</label>
+                <select id="k-id-pemilik" class="w-full border p-3 rounded-2xl bg-slate-50 owner-dropdown"></select>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[9px] font-bold text-slate-400 uppercase ml-2">Penghuni Kavling</label>
+                <select id="k-id-penghuni" class="w-full border p-3 rounded-2xl bg-slate-50 owner-dropdown">
+                    <option value="">-- Tidak Ada Penghuni --</option>
+                </select>
+            </div>
+
+            <button onclick="addKavlingRecord()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black shadow-lg shadow-blue-100 active:scale-95 transition-all">Simpan Data Kavling</button>
+        </div>
+    </div>
+
+    <div id="master-kavling-list" class="space-y-3"></div>
+</section>
+        <section id="section-laporan" class="hidden-section space-y-6">
+            <div class="bg-white p-5 rounded-3xl border shadow-sm">
+                <h4 class="font-bold text-slate-800 mb-4 uppercase text-[10px] tracking-widest border-b pb-2">Laporan Summary</h4>
+                <div id="rep-sum" class="space-y-2"></div>
+            </div>
+            <div id="rep-det" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <nav class="fixed bottom-0 max-w-md w-full bg-white border-t px-6 py-4 flex justify-around items-center z-50 rounded-t-[2.5rem] shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.1)]">
+        <button onclick="switchTab('dashboard', 'Dashboard')" class="flex flex-col items-center nav-active" id="nav-dashboard">
+            <i class="fas fa-chart-line text-lg"></i><span class="mt-1">Home</span>
+        </button>
+        <button onclick="switchTab('warga', 'Warga & Kavling')" class="flex flex-col items-center text-slate-400" id="nav-warga">
+            <i class="fas fa-city text-lg"></i><span class="mt-1">Property</span>
+        </button>
+        <button onclick="switchTab('master', 'Master Data')" class="flex flex-col items-center text-slate-400" id="nav-master">
+             <i class="fas fa-layer-group text-sm"></i><span class="mt-1">Master</span>
+        </button>
+        <button onclick="switchTab('laporan', 'Laporan')" class="flex flex-col items-center text-slate-400" id="nav-laporan">
+            <i class="fas fa-file-invoice text-lg"></i><span class="mt-1">Reports</span>
+        </button>
+    </nav>
+
+    <div id="modal-edit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-6">
+        <div class="bg-white w-full max-w-xs rounded-[2.5rem] p-8 shadow-2xl">
+            <h3 class="text-lg font-black text-slate-800 mb-6" id="modal-title text-center">Edit Data</h3>
+            <div class="space-y-4">
+                <input type="text" id="modal-input-1" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold focus:ring-2 focus:ring-blue-500">
+                <div id="modal-extra-input" class="hidden">
+                    <input type="number" id="modal-input-2" class="w-full bg-slate-50 border-none rounded-2xl p-4 font-bold focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            <div class="flex gap-3 mt-8">
+                <button onclick="closeEditModal()" class="flex-1 py-4 font-bold text-slate-400">Batal</button>
+                <button onclick="saveEditModal()" class="flex-1 py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-lg">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATABASE & STATE ---
+        let master = {
+            categories: ['Kebersihan', 'Keamanan'],
+            status: ['Dihuni', 'Tidak Dihuni', 'Kosong'],
+            rates: {},
+            fixedExpenses: [{ name: 'Gaji Kebersihan', val: 2000000 }, { name: 'Gaji Keamanan', val: 8000000 }]
+        };
+       let db = { 
+    warga: [], 
+    kavling: [] // Sekarang berbentuk flat record sesuai RDBMS m_kavling
+};
+        let currentEdit = { type: '', index: null };
+
+        
+let editingStatus = null; 
+let db_transaksi = []; // Untuk menyimpan history transaksi
+
+
+function switchTab(target, title) {
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-section'));
+    const targetSection = document.getElementById('section-' + target);
+    if (targetSection) targetSection.classList.remove('hidden-section');
+    
+    document.getElementById('view-title').innerText = title;
+    
+    document.querySelectorAll('nav button').forEach(b => {
+        b.classList.remove('nav-active');
+        b.classList.add('text-slate-400');
+    });
+
+    const activeNav = document.getElementById('nav-' + target);
+    if (activeNav) {
+        activeNav.classList.add('nav-active');
+        activeNav.classList.remove('text-slate-400');
+    }
+
+    if(target === 'master') renderMasterUI();
+    if(target === 'warga') renderWargaSelect();
+    if(target === 'laporan') runReport();
+    if(target === 'transaksi') renderTransaksiList(); // Fungsi baru
+    updateDashboard();
+}
+
+        // --- MASTER DATA LOGIC ---
+        function addMaster(type) {
+            const input = document.getElementById(type === 'cat' ? 'm-cat-name' : 'm-status-name');
+            if(!input.value) return;
+            if(type === 'cat') master.categories.push(input.value);
+            else master.status.push(input.value);
+            input.value = '';
+            renderMasterUI();
+        }
+
+       function renderMasterUI() {
+    // Render Chips Kategori & Status (Masih sama)
+    document.getElementById('m-cat-list').innerHTML = master.categories.map((c, idx) => `
+        <div class="bg-blue-50 text-blue-600 px-3 py-1 rounded-xl font-bold flex items-center gap-2 border">
+            <span>${c}</span>
+            <button onclick="openEditModal('cat', ${idx})"><i class="fas fa-pencil-alt text-[10px]"></i></button>
+            <button onclick="deleteMaster('cat', ${idx})" class="text-red-400"><i class="fas fa-trash text-[10px]"></i></button>
+        </div>`).join('');
+
+    document.getElementById('m-status-list').innerHTML = master.status.map((s, idx) => `
+        <div class="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-xl font-bold flex items-center gap-2 border">
+            <span>${s}</span>
+            <button onclick="openEditModal('status', ${idx})"><i class="fas fa-pencil-alt text-[10px]"></i></button>
+            <button onclick="deleteMaster('status', ${idx})" class="text-red-400"><i class="fas fa-trash text-[10px]"></i></button>
+        </div>`).join('');
+
+    // LOGIKA UBAH / SIMPAN
+    let gridHtml = "";
+    master.status.forEach(s => {
+        const isEditing = editingStatus === s;
+        gridHtml += `
+        <div class="p-4 bg-slate-50 rounded-[1.5rem] space-y-3 border-2 ${isEditing ? 'border-blue-400 bg-white ring-4 ring-blue-50' : 'border-transparent'} transition-all">
+            <div class="flex justify-between items-center">
+                <p class="font-black text-slate-800 uppercase text-[10px] tracking-widest">${s}</p>
+                <button onclick="${isEditing ? 'saveRateStatus()' : `editRateStatus('${s}')`}" 
+                        class="${isEditing ? 'bg-emerald-500' : 'bg-blue-600'} text-white px-3 py-1 rounded-xl text-[10px] font-bold shadow-sm transition-all">
+                    <i class="fas ${isEditing ? 'fa-check' : 'fa-edit'} mr-1"></i> ${isEditing ? 'Simpan' : 'Ubah'}
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">`;
+        
+        master.categories.forEach(c => {
+            const key = `${s}-${c}`;
+            const val = master.rates[key] || 0;
+            gridHtml += `
+            <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-100">
+                <label class="text-[8px] font-bold text-slate-400 uppercase tracking-tighter">${c}</label>
+                <input type="number" 
+                       onchange="updateRateVal('${s}','${c}',this.value)" 
+                       value="${val}" 
+                       ${!isEditing ? 'disabled' : ''} 
+                       class="w-full border-none p-0 font-black text-slate-700 bg-transparent focus:ring-0 ${!isEditing ? 'opacity-30 cursor-not-allowed' : ''}">
+            </div>`;
+        });
+        gridHtml += `</div></div>`;
+    });
+    document.getElementById('m-rate-grid').innerHTML = gridHtml;
+
+    // Bagian 4 (Fixed Expense) biarkan saja atau hapus jika sudah pindah ke transaksi
+}
+// Fungsi Trigger untuk Tombol Ubah & Simpan
+function editRateStatus(statusName) {
+    editingStatus = statusName;
+    renderMasterUI();
+}
+
+function saveRateStatus() {
+    editingStatus = null;
+    renderMasterUI();
+    updateDashboard();
+}
+
+        function updateRateVal(s, c, val) { master.rates[`${s}-${c}`] = parseInt(val); updateDashboard(); }
+
+        // --- EDIT MODAL LOGIC ---
+        function openEditModal(type, index) {
+            currentEdit = { type, index };
+            const modal = document.getElementById('modal-edit');
+            const in1 = document.getElementById('modal-input-1');
+            const in2 = document.getElementById('modal-input-2');
+            const extra = document.getElementById('modal-extra-input');
+            modal.classList.remove('hidden');
+            extra.classList.add('hidden');
+            if(type === 'fix') { extra.classList.remove('hidden'); in1.value = master.fixedExpenses[index].name; in2.value = master.fixedExpenses[index].val; }
+            else if(type === 'cat') in1.value = master.categories[index];
+            else if(type === 'status') in1.value = master.status[index];
+        }
+        function closeEditModal() { document.getElementById('modal-edit').classList.add('hidden'); }
+        function saveEditModal() {
+            const v1 = document.getElementById('modal-input-1').value;
+            const v2 = document.getElementById('modal-input-2').value;
+            if(currentEdit.type === 'cat') master.categories[currentEdit.index] = v1;
+            if(currentEdit.type === 'status') master.status[currentEdit.index] = v1;
+            if(currentEdit.type === 'fix') master.fixedExpenses[currentEdit.index] = { name: v1, val: parseInt(v2) };
+            closeEditModal(); renderMasterUI(); updateDashboard();
+        }
+        function deleteMaster(type, index) {
+            if(!confirm("Hapus data?")) return;
+            if(type === 'cat') master.categories.splice(index, 1);
+            if(type === 'status') master.status.splice(index, 1);
+            renderMasterUI(); updateDashboard();
+        }
+
+        // --- WARGA & KAVLING ---
+       function addWarga() {
+    const nama = document.getElementById('w-nama').value;
+    const hp = document.getElementById('w-hp').value;
+    const tinggal = document.getElementById('w-status-tinggal').value;
+    
+    if(!nama) return alert("Nama wajib diisi!");
+    
+    const newWarga = { id: Date.now(), nama, hp, tinggal };
+    db.warga.push(newWarga);
+    
+    alert("Warga " + nama + " berhasil disimpan!");
+    document.getElementById('w-nama').value = '';
+    document.getElementById('w-hp').value = '';
+    renderWargaSelect();
+}
+       function renderWargaSelect() {
+    const owners = document.querySelectorAll('.owner-dropdown');
+    let html = '<option value="">-- Pilih Warga --</option>';
+    db.warga.forEach(w => {
+        html += `<option value="${w.id}">${w.nama} (${w.tinggal})</option>`;
+    });
+    
+    owners.forEach(sel => {
+        const currentVal = sel.value;
+        sel.innerHTML = (sel.id === 'k-id-penghuni') ? '<option value="">Tidak Ada Penghuni</option>' + html : html;
+        sel.value = currentVal;
+    });
+
+    document.querySelectorAll('.u-status-dynamic').forEach(sel => {
+        sel.innerHTML = master.status.map(st => `<option value="${st}">${st}</option>`).join('');
+    });
+}
+        function addSubUnit() {
+            const div = document.createElement('div');
+            div.className = "sub-unit grid grid-cols-2 gap-2 bg-slate-100 p-2 rounded-xl mt-2";
+            div.innerHTML = `<input type="number" placeholder="Luas" class="u-luas border p-2 rounded-lg"><select class="u-status border p-2 rounded-lg u-status-dynamic">${master.status.map(st => `<option value="${st}">${st}</option>`).join('')}</select>`;
+            document.getElementById('sub-kavling-container').appendChild(div);
+        }
+        function addBlockKavling() {
+            const b = document.getElementById('k-blok').value;
+            const o = document.getElementById('k-owner').options[document.getElementById('k-owner').selectedIndex]?.text;
+            let units = [];
+            document.querySelectorAll('.sub-unit').forEach(u => {
+                const l = u.querySelector('.u-luas').value;
+                const s = u.querySelector('.u-status').value;
+                if(l) units.push({ luas: parseInt(l), status: s });
+            });
+            if(!b || units.length === 0) return alert("Lengkapi data!");
+            db.kavling.push({ blok: b, owner: o, units, is_paid: true });
+            document.getElementById('k-blok').value = '';
+            renderKavlingList(); updateDashboard();
+        }
+
+        // --- LOGIKA KAVLING (SINGLE RECORD & VALIDASI BLOK E) ---
+function addKavlingRecord() {
+    const blok = document.getElementById('k-blok').value.toUpperCase();
+    const nomor = document.getElementById('k-nomor').value;
+    const luas = parseInt(document.getElementById('k-luas').value);
+    const status = document.getElementById('k-status-lahan').value;
+    const idPemilik = document.getElementById('k-id-pemilik').value;
+    const idPenghuni = document.getElementById('k-id-penghuni').value;
+
+    if(!blok || !nomor || !idPemilik) return alert("Lengkapi Blok, Nomor, dan Pemilik!");
+
+    // VALIDASI KHUSUS BLOK E (POIN SOAL)
+    if (blok === 'E' && luas !== 200) {
+        alert("VALIDASI GAGAL: Kavling di Blok E wajib berukuran 200m²!");
+        document.getElementById('k-luas').value = "200";
+        return;
+    }
+
+    const newKavling = {
+        id_kavling: blok + nomor,
+        blok, nomor, luas, status, 
+        id_pemilik: idPemilik, 
+        id_penghuni: idPenghuni,
+        is_paid: false // Default belum bayar
+    };
+
+    db.kavling.push(newKavling);
+    renderKavlingList();
+    updateDashboard();
+    
+    // Reset form nomor saja agar blok tetap untuk input berurutan
+    document.getElementById('k-nomor').value = '';
+    alert("Kavling " + newKavling.id_kavling + " berhasil didaftarkan.");
+}
+        function renderKavlingList() {
+    const list = document.getElementById('master-kavling-list');
+    list.innerHTML = db.kavling.map(k => {
+        const owner = db.warga.find(w => w.id == k.id_pemilik)?.nama || '-';
+        return `
+        <div class="bg-white p-4 rounded-[2rem] border shadow-sm flex justify-between items-center">
+            <div>
+                <p class="font-black text-slate-800 text-sm">${k.id_kavling}</p>
+                <p class="text-[10px] text-slate-400 font-bold uppercase">${k.status} | ${k.luas}m²</p>
+                <p class="text-[10px] text-blue-600 font-bold mt-1">Owner: ${owner}</p>
+            </div>
+            <div class="text-right">
+                <button onclick="deleteKavling('${k.id_kavling}')" class="text-rose-400 p-2"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>`;
+    }).reverse().join('');
+}
+
+function deleteKavling(id) {
+    db.kavling = db.kavling.filter(k => k.id_kavling !== id);
+    renderKavlingList();
+    updateDashboard();
+}
+
+        // --- DASHBOARD & REPORTS ---
+        function updateDashboard() {
+            let tin = 0;
+            db.kavling.forEach(k => k.units.forEach(u => master.categories.forEach(c => tin += (master.rates[`${u.status}-${c}`] || 0) * (u.luas/100))));
+            const tout = master.fixedExpenses.reduce((a, b) => a + b.val, 0);
+            document.getElementById('total-kas-display').innerText = `Rp ${(tin - tout).toLocaleString()}`;
+            document.getElementById('summary-in').innerText = `+ Rp ${tin.toLocaleString()}`;
+            document.getElementById('summary-out').innerText = `- Rp ${tout.toLocaleString()}`;
+        }
+        function runReport() {
+            let tin = 0;
+            let html = db.kavling.map(k => {
+                let sub = 0;
+                k.units.forEach(u => master.categories.forEach(c => sub += (master.rates[`${u.status}-${c}`] || 0) * (u.luas/100)));
+                tin += sub;
+                return `<div class="bg-slate-50 p-4 rounded-2xl border shadow-sm"><p class="font-bold">Blok ${k.blok} (${k.owner})</p><p class="text-xs font-black text-blue-600">Total Tagihan: Rp ${sub.toLocaleString()}</p></div>`;
+            }).join('');
+            document.getElementById('rep-det').innerHTML = html;
+            document.getElementById('rep-sum').innerHTML = `<p>Terkumpul: Rp ${tin.toLocaleString()}</p>`;
+        }
+
+        window.onload = () => { renderMasterUI(); updateDashboard(); };
+
+        function addTransaction() {
+    const name = document.getElementById('t-name').value;
+    const val = document.getElementById('t-val').value;
+    if(!name || !val) return alert("Lengkapi data transaksi!");
+    
+    db_transaksi.push({ name, val: parseInt(val), date: new Date().toLocaleDateString() });
+    document.getElementById('t-name').value = '';
+    document.getElementById('t-val').value = '';
+    renderTransaksiList();
+    updateDashboard();
+}
+
+function renderTransaksiList() {
+    const list = document.getElementById('t-list');
+    list.innerHTML = db_transaksi.map((t, idx) => `
+        <div class="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+            <div>
+                <p class="font-bold text-slate-800">${t.name}</p>
+                <p class="text-[9px] text-slate-400 uppercase">${t.date}</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="font-black text-blue-600">Rp ${t.val.toLocaleString()}</span>
+                <button onclick="db_transaksi.splice(${idx}, 1); renderTransaksiList(); updateDashboard();" class="text-rose-400">
+                    <i class="fas fa-times-circle"></i>
+                </button>
+            </div>
+        </div>
+    `).reverse().join(''); // Transaksi terbaru di atas
+}
+
+
+
+function handleTransCategory() {
+    const cat = document.getElementById('t-category').value;
+    const socialWrapper = document.getElementById('sub-sosial-wrapper');
+    const iuranWrapper = document.getElementById('sub-iuran-wrapper');
+    const valInput = document.getElementById('t-val');
+    const nameInput = document.getElementById('t-name');
+    const kavSelect = document.getElementById('t-kavling-target');
+    const iuranTypeSelect = document.getElementById('t-iuran-type');
+
+    socialWrapper.classList.add('hidden');
+    iuranWrapper.classList.add('hidden');
+    valInput.disabled = false;
+    valInput.value = "";
+
+    if (cat === 'pemasukan_iuran') {
+        iuranWrapper.classList.remove('hidden');
+        // Isi list Kavling
+        kavSelect.innerHTML = '<option value="">-- Pilih Kavling --</option>' + 
+            db.kavling.map((k, idx) => {
+                const owner = db.warga.find(w => w.id == k.id_pemilik)?.nama || '-';
+                return `<option value="${idx}">${k.id_kavling} - ${owner}</option>`;
+            }).join('');
+        
+        // Isi list Kategori Iuran dari Master Data
+        iuranTypeSelect.innerHTML = '<option value="all">Semua Kategori (Total)</option>' + 
+            master.categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    } else if (cat === 'pengeluaran_sosial') {
+        socialWrapper.classList.remove('hidden');
+    } else if (cat === 'pengeluaran_tetap_kebersihan') {
+        nameInput.value = "Gaji Petugas Kebersihan";
+        valInput.value = 2000000;
+        valInput.disabled = true;
+    } else if (cat === 'pengeluaran_tetap_keamanan') {
+        nameInput.value = "Gaji Petugas Keamanan";
+        valInput.value = 8000000;
+        valInput.disabled = true;
+    }
+}
+
+function autoFillIuran() {
+    const idx = document.getElementById('t-kavling-target').value;
+    const selectedCat = document.getElementById('t-iuran-type').value;
+    
+    if(idx === "") return;
+    
+    const k = db.kavling[idx];
+    const multiplier = k.luas / 100; // 100m2 = 1, 200m2 = 2
+    let total = 0;
+    let deskripsi = "";
+
+    if (selectedCat === 'all') {
+        // Hitung semua kategori (Kebersihan + Keamanan)
+        master.categories.forEach(c => {
+            total += (master.rates[`${k.status}-${c}`] || 0) * multiplier;
+        });
+        deskripsi = `Iuran Lengkap ${k.id_kavling}`;
+    } else {
+        // Hitung kategori spesifik saja
+        total = (master.rates[`${k.status}-${selectedCat}`] || 0) * multiplier;
+        deskripsi = `Iuran ${selectedCat} ${k.id_kavling}`;
+    }
+
+    document.getElementById('t-val').value = total;
+    const ownerName = db.warga.find(w => w.id == k.id_pemilik)?.nama || 'Warga';
+    document.getElementById('t-name').value = `${deskripsi} (${ownerName})`;
+}
+
+function addTransaction() {
+    const date = document.getElementById('t-date').value;
+    const cat = document.getElementById('t-category').value;
+    const name = document.getElementById('t-name').value;
+    const val = parseInt(document.getElementById('t-val').value);
+    
+    if(!date || !cat || !val) return alert("Mohon lengkapi Tanggal, Kategori, dan Nominal!");
+
+    // Logika Is Paid: Jika transaksi adalah iuran, tandai kavlingnya lunas
+    if(cat === 'pemasukan_iuran') {
+        const kavIdx = document.getElementById('t-kavling-target').value;
+        db.kavling[kavIdx].is_paid = true;
+    }
+
+    // Tentukan jenis (In/Out) untuk perhitungan summary
+    const type = cat.startsWith('pemasukan') ? 'IN' : 'OUT';
+
+    db_transaksi.push({ date, cat, name, val, type });
+    
+    // Reset form
+    document.getElementById('t-category').value = "";
+    document.getElementById('t-name').value = "";
+    document.getElementById('t-val').value = "";
+    
+    updateDashboard();
+    alert("Transaksi Berhasil Dicatat!");
+}
+
+function runReport() {
+    let totalIn = 0;
+    let totalOut = 0;
+
+    // 1. DETAIL PEMBAYARAN WARGA
+    let paymentHtml = db.kavling.map(k => {
+        let tagihan = 0;
+        const mult = k.luas/100;
+        master.categories.forEach(c => { tagihan += (master.rates[`${k.status}-${c}`] || 0) * mult; });
+        const st = k.is_paid ? '<span class="bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full font-black">LUNAS</span>' : '<span class="bg-rose-100 text-rose-600 px-3 py-1 rounded-full font-black">NUNGGAK</span>';
+        return `
+        <div class="bg-white p-4 rounded-[1.8rem] border shadow-sm mb-3 flex justify-between items-center">
+            <div><p class="font-black text-slate-800">${k.id_kavling}</p><p class="text-[10px] text-slate-400 font-bold uppercase">${k.status} | ${k.luas}m²</p></div>
+            <div class="text-right">
+                <p class="text-[11px] font-black text-slate-700 mb-1">Rp ${tagihan.toLocaleString()}</p>
+                ${st}
+            </div>
+        </div>`;
+    }).join('');
+
+    // 2. DETAIL HISTORI TRANSAKSI KAS
+    let transHtml = db_transaksi.map(t => {
+        if(t.type === 'IN') totalIn += t.val; else totalOut += t.val;
+        const color = t.type === 'IN' ? 'text-emerald-600' : 'text-rose-600';
+        return `
+        <div class="flex justify-between items-center bg-white p-4 rounded-2xl mb-2 border border-slate-100">
+            <div>
+                <p class="font-bold text-[12px] text-slate-800">${t.name}</p>
+                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">${t.date} • ${t.cat.replace(/_/g,' ')}</p>
+            </div>
+            <p class="font-black ${color}">${t.type === 'IN' ? '+' : '-'} Rp ${t.val.toLocaleString()}</p>
+        </div>`;
+    }).join('');
+
+    // RENDER SUMMARY
+    document.getElementById('rep-sum').innerHTML = `
+        <div class="grid grid-cols-2 gap-3 text-[11px]">
+            <div class="p-3 bg-emerald-50 rounded-2xl"><p class="text-emerald-600 font-bold uppercase text-[9px]">Pemasukan</p><p class="font-black text-emerald-700">Rp ${totalIn.toLocaleString()}</p></div>
+            <div class="p-3 bg-rose-50 rounded-2xl"><p class="text-rose-600 font-bold uppercase text-[9px]">Pengeluaran</p><p class="font-black text-rose-700">Rp ${totalOut.toLocaleString()}</p></div>
+            <div class="col-span-2 p-4 bg-slate-800 rounded-2xl text-white text-center"><p class="text-[9px] uppercase opacity-60">Saldo Akhir</p><p class="text-lg font-black tracking-tighter">Rp ${(totalIn - totalOut).toLocaleString()}</p></div>
+        </div>
+    `;
+
+    document.getElementById('rep-det').innerHTML = `
+        <h5 class="text-[11px] font-extrabold text-slate-400 uppercase mb-4 tracking-widest px-1">Histori Transaksi Kas</h5>
+        ${transHtml || '<div class="text-center py-10 opacity-30"><i class="fas fa-receipt text-3xl mb-2"></i><p>Belum ada data</p></div>'}
+        
+        <h5 class="text-[11px] font-extrabold text-slate-400 uppercase my-6 tracking-widest px-1">Status Iuran Kavling</h5>
+        ${paymentHtml}
+    `;
+}
+
+// Update Fungsi Dashboard agar sinkron dengan histori transaksi
+function updateDashboard() {
+    let tIn = 0; let tOut = 0;
+    db_transaksi.forEach(t => { if(t.type === 'IN') tIn += t.val; else tOut += t.val; });
+    
+    document.getElementById('total-kas-display').innerText = `Rp ${(tIn - tOut).toLocaleString()}`;
+    document.getElementById('summary-in').innerText = `+ Rp ${tIn.toLocaleString()}`;
+    document.getElementById('summary-out').innerText = `- Rp ${tOut.toLocaleString()}`;
+}
+    </script>
+</body>
+</html>

@@ -1,40 +1,39 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem RT Pro - Alpa Mode</title>
+    <title>Sistem RT - M.Suparman</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
+   <style>
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
             background-color: #f8fafc; 
             -webkit-font-smoothing: antialiased;
+            color: #1e293b;
         }
-        /* Font Standar Android */
         input, select, button, p, span { font-size: 13px; }
         .nav-active { color: #2563eb; transform: translateY(-2px); font-weight: 800; }
-        .nav-active span { font-size: 10px; }
+        .nav-active span { font-size: 10px; font-weight: 700; }
         .hidden-section { display: none !important; }
         ::-webkit-scrollbar { width: 0px; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.3); }
     </style>
 </head>
 <body class="max-w-md mx-auto min-h-screen shadow-2xl relative bg-white pb-28">
-
-    <header class="p-6 bg-white border-b sticky top-0 z-40 flex justify-between items-center">
+    <header class="p-6 bg-white/80 backdrop-blur-md border-b sticky top-0 z-40 flex justify-between items-center">
         <div>
-            <h1 class="text-xl font-extrabold text-slate-800 tracking-tight" id="view-title">Dashboard</h1>
-            <p class="text-[10px] text-blue-600 font-bold uppercase tracking-widest">Sistem Manajemen RT</p>
+            <h1 class="text-xl font-extrabold tracking-tight text-slate-900" id="view-title">Dashboard</h1>
+            <p class="text-[10px] text-blue-600 font-bold uppercase tracking-[0.15em]">Manajemen RT Pro</p>
         </div>
-        <button onclick="switchTab('transaksi', 'Input Transaksi')" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg active:scale-95 transition-all">
-    <i class="fas fa-wallet text-lg"></i>
-</button>
+        <button onclick="switchTab('transaksi', 'Transaksi Kas')" class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-200 active:scale-90 transition-all">
+            <i class="fas fa-wallet text-sm"></i>
+        </button>
     </header>
-
     <main class="p-5 space-y-6">
-
         <section id="section-dashboard" class="space-y-6">
             <div class="bg-gradient-to-br from-blue-600 to-blue-700 p-7 rounded-[2.5rem] text-white shadow-xl shadow-blue-200 relative overflow-hidden">
                 <div class="relative z-10">
@@ -53,7 +52,6 @@
                 </div>
                 <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full"></div>
             </div>
-
             <div class="px-2">
                 <p class="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest ml-1 mb-4">Menu utama</p>
                 <div class="grid grid-cols-2 gap-5">
@@ -72,7 +70,6 @@
                 </div>
             </div>
         </section>
-
       <section id="section-transaksi" class="hidden-section space-y-4">
     <div class="bg-white p-6 rounded-3xl shadow-sm border">
         <h4 class="font-black text-slate-800 text-[11px] uppercase mb-4 text-blue-600 tracking-widest text-center border-b pb-2">Input Kas Bendahara</h4>
@@ -87,7 +84,6 @@
                 <option value="pengeluaran_tetap_keamanan">Gaji Petugas Keamanan (Rp 8jt)</option>
                 <option value="pengeluaran_sosial">Sumbangan Sosial (Nikah/Duka/Sakit)</option>
             </select>
-
             <div id="sub-iuran-wrapper" class="hidden space-y-3 bg-blue-50 p-4 rounded-2xl border border-blue-100">
     <div class="space-y-1">
         <label class="text-[9px] font-bold text-blue-400 uppercase ml-2">Pilih unit Kavling</label>
@@ -102,7 +98,6 @@
             </select>
     </div>
 </div>
-
             <div id="sub-sosial-wrapper" class="hidden">
                 <select id="t-sub-sosial" onchange="autoFillSocial()" class="w-full border p-3 rounded-2xl bg-slate-100 font-bold border-orange-200">
                     <option value="0">Pilih Keperluan</option>
@@ -111,7 +106,6 @@
                     <option value="250000">Sakit (Rp 250k)</option>
                 </select>
             </div>
-
             <input type="text" id="t-name" placeholder="Keterangan Transaksi" class="w-full border p-3 rounded-2xl bg-slate-50">
             
             <div class="flex gap-2">
@@ -121,7 +115,6 @@
         </div>
     </div>
 </section>
-
         <section id="section-master" class="hidden-section space-y-4">
             <div class="bg-white p-5 rounded-3xl shadow-sm border">
                 <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3">Kategori Iuran</h4>
@@ -131,7 +124,6 @@
                 </div>
                 <div id="m-cat-list" class="flex flex-wrap gap-2"></div>
             </div>
-
             <div class="bg-white p-5 rounded-3xl shadow-sm border">
                 <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3">Status Lahan</h4>
                 <div class="flex gap-2 mb-3">
@@ -140,15 +132,12 @@
                 </div>
                 <div id="m-status-list" class="flex flex-wrap gap-2"></div>
             </div>
-
             <div class="bg-white p-5 rounded-3xl shadow-sm border">
                 <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3">Rate Iuran per Status (Iuran dihitung berdasarkan luas kavling per 100m²)</h4>
                 <div id="m-rate-grid" class="space-y-4"></div>
             </div>
-
             
         </section>
-
        <section id="section-warga" class="hidden-section space-y-4">
     <div class="bg-white p-6 rounded-3xl shadow-sm border">
         <h4 class="font-black text-slate-800 text-[11px] uppercase mb-3 text-blue-600">Data Warga</h4>
@@ -172,7 +161,6 @@
                 <input type="text" id="k-blok" placeholder="Blok (A-E)" class="border p-3 rounded-2xl bg-slate-50 uppercase" maxlength="1">
                 <input type="number" id="k-nomor" placeholder="No. Kavling" class="border p-3 rounded-2xl bg-slate-50">
             </div>
-
             <div class="grid grid-cols-2 gap-2">
                 <select id="k-luas" class="border p-3 rounded-2xl bg-slate-50 font-bold text-blue-600">
                     <option value="100">Luas 100m²</option>
@@ -180,23 +168,19 @@
                 </select>
                 <select id="k-status-lahan" class="border p-3 rounded-2xl bg-slate-50 u-status-dynamic"></select>
             </div>
-
             <div class="space-y-1">
                 <label class="text-[9px] font-bold text-slate-400 uppercase ml-2">Pemilik Kavling</label>
                 <select id="k-id-pemilik" class="w-full border p-3 rounded-2xl bg-slate-50 owner-dropdown"></select>
             </div>
-
             <div class="space-y-1">
                 <label class="text-[9px] font-bold text-slate-400 uppercase ml-2">Penghuni Kavling</label>
                 <select id="k-id-penghuni" class="w-full border p-3 rounded-2xl bg-slate-50 owner-dropdown">
                     <option value="">-- Tidak Ada Penghuni --</option>
                 </select>
             </div>
-
             <button onclick="addKavlingRecord()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-black shadow-lg shadow-blue-100 active:scale-95 transition-all">Simpan Data Kavling</button>
         </div>
     </div>
-
     <div id="master-kavling-list" class="space-y-3"></div>
 </section>
         <section id="section-laporan" class="hidden-section space-y-6">
@@ -206,9 +190,7 @@
             </div>
             <div id="rep-det" class="space-y-3"></div>
         </section>
-
     </main>
-
     <nav class="fixed bottom-0 max-w-md w-full bg-white border-t px-6 py-4 flex justify-around items-center z-50 rounded-t-[2.5rem] shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.1)]">
         <button onclick="switchTab('dashboard', 'Dashboard')" class="flex flex-col items-center nav-active" id="nav-dashboard">
             <i class="fas fa-chart-line text-lg"></i><span class="mt-1">Home</span>
@@ -223,7 +205,6 @@
             <i class="fas fa-file-invoice text-lg"></i><span class="mt-1">Reports</span>
         </button>
     </nav>
-
     <div id="modal-edit" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-6">
         <div class="bg-white w-full max-w-xs rounded-[2.5rem] p-8 shadow-2xl">
             <h3 class="text-lg font-black text-slate-800 mb-6" id="modal-title text-center">Edit Data</h3>
@@ -239,7 +220,6 @@
             </div>
         </div>
     </div>
-
     <script>
         // --- DATABASE & STATE ---
         let master = {
@@ -253,11 +233,9 @@
     kavling: [] // Sekarang berbentuk flat record sesuai RDBMS m_kavling
 };
         let currentEdit = { type: '', index: null };
-
         
 let editingStatus = null; 
 let db_transaksi = []; // Untuk menyimpan history transaksi
-
 
 function switchTab(target, title) {
     document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-section'));
@@ -270,20 +248,17 @@ function switchTab(target, title) {
         b.classList.remove('nav-active');
         b.classList.add('text-slate-400');
     });
-
     const activeNav = document.getElementById('nav-' + target);
     if (activeNav) {
         activeNav.classList.add('nav-active');
         activeNav.classList.remove('text-slate-400');
     }
-
     if(target === 'master') renderMasterUI();
     if(target === 'warga') renderWargaSelect();
     if(target === 'laporan') runReport();
     if(target === 'transaksi') renderTransaksiList(); // Fungsi baru
     updateDashboard();
 }
-
         // --- MASTER DATA LOGIC ---
         function addMaster(type) {
             const input = document.getElementById(type === 'cat' ? 'm-cat-name' : 'm-status-name');
@@ -293,7 +268,6 @@ function switchTab(target, title) {
             input.value = '';
             renderMasterUI();
         }
-
        function renderMasterUI() {
     // Render Chips Kategori & Status (Masih sama)
     document.getElementById('m-cat-list').innerHTML = master.categories.map((c, idx) => `
@@ -302,14 +276,12 @@ function switchTab(target, title) {
             <button onclick="openEditModal('cat', ${idx})"><i class="fas fa-pencil-alt text-[10px]"></i></button>
             <button onclick="deleteMaster('cat', ${idx})" class="text-red-400"><i class="fas fa-trash text-[10px]"></i></button>
         </div>`).join('');
-
     document.getElementById('m-status-list').innerHTML = master.status.map((s, idx) => `
         <div class="bg-indigo-50 text-indigo-600 px-3 py-1 rounded-xl font-bold flex items-center gap-2 border">
             <span>${s}</span>
             <button onclick="openEditModal('status', ${idx})"><i class="fas fa-pencil-alt text-[10px]"></i></button>
             <button onclick="deleteMaster('status', ${idx})" class="text-red-400"><i class="fas fa-trash text-[10px]"></i></button>
         </div>`).join('');
-
     // LOGIKA UBAH / SIMPAN
     let gridHtml = "";
     master.status.forEach(s => {
@@ -341,7 +313,6 @@ function switchTab(target, title) {
         gridHtml += `</div></div>`;
     });
     document.getElementById('m-rate-grid').innerHTML = gridHtml;
-
     // Bagian 4 (Fixed Expense) biarkan saja atau hapus jika sudah pindah ke transaksi
 }
 // Fungsi Trigger untuk Tombol Ubah & Simpan
@@ -349,15 +320,12 @@ function editRateStatus(statusName) {
     editingStatus = statusName;
     renderMasterUI();
 }
-
 function saveRateStatus() {
     editingStatus = null;
     renderMasterUI();
     updateDashboard();
 }
-
         function updateRateVal(s, c, val) { master.rates[`${s}-${c}`] = parseInt(val); updateDashboard(); }
-
         // --- EDIT MODAL LOGIC ---
         function openEditModal(type, index) {
             currentEdit = { type, index };
@@ -386,7 +354,6 @@ function saveRateStatus() {
             if(type === 'status') master.status.splice(index, 1);
             renderMasterUI(); updateDashboard();
         }
-
         // --- WARGA & KAVLING ---
        function addWarga() {
     const nama = document.getElementById('w-nama').value;
@@ -415,7 +382,6 @@ function saveRateStatus() {
         sel.innerHTML = (sel.id === 'k-id-penghuni') ? '<option value="">Tidak Ada Penghuni</option>' + html : html;
         sel.value = currentVal;
     });
-
     document.querySelectorAll('.u-status-dynamic').forEach(sel => {
         sel.innerHTML = master.status.map(st => `<option value="${st}">${st}</option>`).join('');
     });
@@ -440,7 +406,6 @@ function saveRateStatus() {
             document.getElementById('k-blok').value = '';
             renderKavlingList(); updateDashboard();
         }
-
         // --- LOGIKA KAVLING (SINGLE RECORD & VALIDASI BLOK E) ---
 function addKavlingRecord() {
     const blok = document.getElementById('k-blok').value.toUpperCase();
@@ -449,16 +414,13 @@ function addKavlingRecord() {
     const status = document.getElementById('k-status-lahan').value;
     const idPemilik = document.getElementById('k-id-pemilik').value;
     const idPenghuni = document.getElementById('k-id-penghuni').value;
-
     if(!blok || !nomor || !idPemilik) return alert("Lengkapi Blok, Nomor, dan Pemilik!");
-
     // VALIDASI KHUSUS BLOK E (POIN SOAL)
     if (blok === 'E' && luas !== 200) {
         alert("VALIDASI GAGAL: Kavling di Blok E wajib berukuran 200m²!");
         document.getElementById('k-luas').value = "200";
         return;
     }
-
     const newKavling = {
         id_kavling: blok + nomor,
         blok, nomor, luas, status, 
@@ -466,7 +428,6 @@ function addKavlingRecord() {
         id_penghuni: idPenghuni,
         is_paid: false // Default belum bayar
     };
-
     db.kavling.push(newKavling);
     renderKavlingList();
     updateDashboard();
@@ -492,13 +453,11 @@ function addKavlingRecord() {
         </div>`;
     }).reverse().join('');
 }
-
 function deleteKavling(id) {
     db.kavling = db.kavling.filter(k => k.id_kavling !== id);
     renderKavlingList();
     updateDashboard();
 }
-
         // --- DASHBOARD & REPORTS ---
         function updateDashboard() {
             let tin = 0;
@@ -519,9 +478,7 @@ function deleteKavling(id) {
             document.getElementById('rep-det').innerHTML = html;
             document.getElementById('rep-sum').innerHTML = `<p>Terkumpul: Rp ${tin.toLocaleString()}</p>`;
         }
-
         window.onload = () => { renderMasterUI(); updateDashboard(); };
-
         function addTransaction() {
     const name = document.getElementById('t-name').value;
     const val = document.getElementById('t-val').value;
@@ -533,7 +490,6 @@ function deleteKavling(id) {
     renderTransaksiList();
     updateDashboard();
 }
-
 function renderTransaksiList() {
     const list = document.getElementById('t-list');
     list.innerHTML = db_transaksi.map((t, idx) => `
@@ -553,7 +509,6 @@ function renderTransaksiList() {
 }
 
 
-
 function handleTransCategory() {
     const cat = document.getElementById('t-category').value;
     const socialWrapper = document.getElementById('sub-sosial-wrapper');
@@ -562,12 +517,10 @@ function handleTransCategory() {
     const nameInput = document.getElementById('t-name');
     const kavSelect = document.getElementById('t-kavling-target');
     const iuranTypeSelect = document.getElementById('t-iuran-type');
-
     socialWrapper.classList.add('hidden');
     iuranWrapper.classList.add('hidden');
     valInput.disabled = false;
     valInput.value = "";
-
     if (cat === 'pemasukan_iuran') {
         iuranWrapper.classList.remove('hidden');
         // Isi list Kavling
@@ -580,7 +533,6 @@ function handleTransCategory() {
         // Isi list Kategori Iuran dari Master Data
         iuranTypeSelect.innerHTML = '<option value="all">Semua Kategori (Total)</option>' + 
             master.categories.map(c => `<option value="${c}">${c}</option>`).join('');
-
     } else if (cat === 'pengeluaran_sosial') {
         socialWrapper.classList.remove('hidden');
     } else if (cat === 'pengeluaran_tetap_kebersihan') {
@@ -593,7 +545,6 @@ function handleTransCategory() {
         valInput.disabled = true;
     }
 }
-
 function autoFillIuran() {
     const idx = document.getElementById('t-kavling-target').value;
     const selectedCat = document.getElementById('t-iuran-type').value;
@@ -604,7 +555,6 @@ function autoFillIuran() {
     const multiplier = k.luas / 100; // 100m2 = 1, 200m2 = 2
     let total = 0;
     let deskripsi = "";
-
     if (selectedCat === 'all') {
         // Hitung semua kategori (Kebersihan + Keamanan)
         master.categories.forEach(c => {
@@ -616,12 +566,10 @@ function autoFillIuran() {
         total = (master.rates[`${k.status}-${selectedCat}`] || 0) * multiplier;
         deskripsi = `Iuran ${selectedCat} ${k.id_kavling}`;
     }
-
     document.getElementById('t-val').value = total;
     const ownerName = db.warga.find(w => w.id == k.id_pemilik)?.nama || 'Warga';
     document.getElementById('t-name').value = `${deskripsi} (${ownerName})`;
 }
-
 function addTransaction() {
     const date = document.getElementById('t-date').value;
     const cat = document.getElementById('t-category').value;
@@ -629,16 +577,13 @@ function addTransaction() {
     const val = parseInt(document.getElementById('t-val').value);
     
     if(!date || !cat || !val) return alert("Mohon lengkapi Tanggal, Kategori, dan Nominal!");
-
     // Logika Is Paid: Jika transaksi adalah iuran, tandai kavlingnya lunas
     if(cat === 'pemasukan_iuran') {
         const kavIdx = document.getElementById('t-kavling-target').value;
         db.kavling[kavIdx].is_paid = true;
     }
-
     // Tentukan jenis (In/Out) untuk perhitungan summary
     const type = cat.startsWith('pemasukan') ? 'IN' : 'OUT';
-
     db_transaksi.push({ date, cat, name, val, type });
     
     // Reset form
@@ -649,11 +594,9 @@ function addTransaction() {
     updateDashboard();
     alert("Transaksi Berhasil Dicatat!");
 }
-
 function runReport() {
     let totalIn = 0;
     let totalOut = 0;
-
     // 1. DETAIL PEMBAYARAN WARGA
     let paymentHtml = db.kavling.map(k => {
         let tagihan = 0;
@@ -669,7 +612,6 @@ function runReport() {
             </div>
         </div>`;
     }).join('');
-
     // 2. DETAIL HISTORI TRANSAKSI KAS
     let transHtml = db_transaksi.map(t => {
         if(t.type === 'IN') totalIn += t.val; else totalOut += t.val;
@@ -683,7 +625,6 @@ function runReport() {
             <p class="font-black ${color}">${t.type === 'IN' ? '+' : '-'} Rp ${t.val.toLocaleString()}</p>
         </div>`;
     }).join('');
-
     // RENDER SUMMARY
     document.getElementById('rep-sum').innerHTML = `
         <div class="grid grid-cols-2 gap-3 text-[11px]">
@@ -692,7 +633,6 @@ function runReport() {
             <div class="col-span-2 p-4 bg-slate-800 rounded-2xl text-white text-center"><p class="text-[9px] uppercase opacity-60">Saldo Akhir</p><p class="text-lg font-black tracking-tighter">Rp ${(totalIn - totalOut).toLocaleString()}</p></div>
         </div>
     `;
-
     document.getElementById('rep-det').innerHTML = `
         <h5 class="text-[11px] font-extrabold text-slate-400 uppercase mb-4 tracking-widest px-1">Histori Transaksi Kas</h5>
         ${transHtml || '<div class="text-center py-10 opacity-30"><i class="fas fa-receipt text-3xl mb-2"></i><p>Belum ada data</p></div>'}
@@ -701,7 +641,6 @@ function runReport() {
         ${paymentHtml}
     `;
 }
-
 // Update Fungsi Dashboard agar sinkron dengan histori transaksi
 function updateDashboard() {
     let tIn = 0; let tOut = 0;
